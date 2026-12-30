@@ -259,6 +259,19 @@ public class ReportExportTests : IDisposable
     }
 
     [Fact]
+    public void GetGameRankings_KeepsPlayersTiedForTheLastPlace()
+    {
+        var (players, reports) = TwoGameLibrary();
+        foreach (var (name, score) in new[] { ("Player_1", 900), ("Player_2", 900), ("Player_3", 900), ("Player_4", 100) })
+            players.Seed(players.AddPlayer(name, "Standard").Id, 1, 1, score);
+
+        var rows = reports.GetGameRankings(2)[0].Rows;
+
+        Assert.Equal(new[] { "Player_1", "Player_2", "Player_3" }, rows.Select(r => r.Player));
+        Assert.Equal(new[] { 1, 1, 1 }, rows.Select(r => r.Rank));
+    }
+
+    [Fact]
     public void BuildReport_ShowsSeparateTablesForEachGame()
     {
         var (players, reports) = TwoGameLibrary();

@@ -42,12 +42,15 @@ public class ReportService
         foreach (var game in _games.GetAll())
         {
             var players = _players.GetAll().Where(p => p.Records.Any(r => r.GameId == game.Id));
-            var sorted = _sorter.Sort(players, PlayerComparers.ByScoreInGameDesc(game.Id)).Take(count).ToList();
+            var ranked = _sorter.Sort(players, PlayerComparers.ByScoreInGameDesc(game.Id));
+            int ScoreOf(Player p) => p.Records.First(r => r.GameId == game.Id).HighScore;
+            // Keep everyone who ties with the last place, so no equal score is cut off.
+            var sorted = ranked.Where((p, i) => i < count || ScoreOf(p) == ScoreOf(ranked[count - 1])).ToList();
 
             var rows = new List<RankingRow>();
             for (int i = 0; i < sorted.Count; i++)
             {
-                int score = sorted[i].Records.First(r => r.GameId == game.Id).HighScore;
+                int score = ScoreOf(sorted[i]);
                 int rank = i > 0 && score == rows[i - 1].Score ? rows[i - 1].Rank : i + 1;
                 rows.Add(new RankingRow(rank, sorted[i].Username, score));
             }
