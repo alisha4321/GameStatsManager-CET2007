@@ -119,6 +119,9 @@ public class ReportService
                 var r = player.Records[i];
                 sb.AppendLine($"{titles[i].PadRight(titleWidth)} - Best score: " +
                               $"{r.HighScore.ToString("N0", CultureInfo.InvariantCulture)}   ({PlayTime.Format(r.HoursPlayed)} played)");
+                if (r.RecentScores.Count > 0)
+                    sb.AppendLine("    Last 5 days: " + string.Join(" | ", r.RecentScores.Select(d =>
+                        $"{d.Day.ToString("dd MMM", CultureInfo.InvariantCulture)}: {d.Score.ToString("N0", CultureInfo.InvariantCulture)}")));
             }
             sb.AppendLine();
             sb.AppendLine($"Total hours: {PlayTime.Format(player.TotalHours)}");

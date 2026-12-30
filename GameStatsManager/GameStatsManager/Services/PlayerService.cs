@@ -121,6 +121,7 @@ public class PlayerService
         record.HoursPlayed += hours;
         if (score > record.HighScore) record.HighScore = score;
         record.LastPlayed = DateTime.Now;
+        record.AddDailyScore(DateTime.Now, score);
         _players.Save();
         _logger.Info($"Session recorded: player #{playerId} game #{gameId} +{hours:0.##}h score {score} (best now {record.HighScore}).");
         return record;
@@ -145,6 +146,7 @@ public class PlayerService
 
         record.HoursPlayed = hours;
         record.HighScore = score;
+        record.RecentScores.RemoveAll(d => d.Score > score); // drop scores that the correction shows were wrong
         record.LastPlayed = DateTime.Now;
         _players.Save();
         _logger.Info($"Stats overwritten: player #{playerId} game #{gameId} hours={hours:0.##} score={score}.");
