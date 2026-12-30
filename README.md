@@ -1,8 +1,11 @@
 # Game Library and Player Stats Manager
 
 **Student:** Alisha Chaudhary
+
 **Module:** CET2007 
+
 **Scenario:** 1, Game Library and Player Stats Manager
+
 
 ## About
 A C# (.NET 8) console program for a small indie game studio. It keeps
