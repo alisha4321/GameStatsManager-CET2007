@@ -145,6 +145,9 @@ public class PlayerService
                      ?? throw new EntityNotFoundException(NoStatsMessage);
 
         record.HoursPlayed = hours;
+        // A correction means the latest entry was wrong, so remove it from the daily history.
+        if (record.RecentScores.Count > 0)
+            record.RecentScores.RemoveAt(record.RecentScores.Count - 1);
         record.HighScore = score;
         record.RecentScores.RemoveAll(d => d.Score > score); // drop scores that the correction shows were wrong
         record.LastPlayed = DateTime.Now;
